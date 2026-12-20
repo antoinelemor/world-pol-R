@@ -1,0 +1,5 @@
+^README[.]fr[.]md$
+^worldpol.*[.]tar[.]gz$
+^worldpol[.]Rcheck$
+^.*[.]Rproj$
+^[.]Rproj[.]user$

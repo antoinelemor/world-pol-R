@@ -1,0 +1,21 @@
+Package: worldpol
+Type: Package
+Title: Access the WorldPol Research Database
+Version: 1.0.0
+Authors@R:
+    person("Antoine", "Lemor", email = "contact@world-pol.com", role = c("aut", "cre"))
+Description: Query the WorldPol research API for political officeholders, international
+    organisations, institutions and public social media posts. Read results as
+    data frames, filter them by date or platform and resume paginated queries.
+License: file LICENSE
+Encoding: UTF-8
+URL: https://world-pol.com/, https://github.com/antoinelemor/world-pol-R
+Depends: R (>= 4.1.0)
+Imports:
+    curl (>= 5.0.0),
+    jsonlite (>= 1.8.0)
+Suggests:
+    testthat (>= 3.1.7)
+Config/testthat/edition: 3
+RoxygenNote: 7.3.2
+Roxygen: list(markdown = TRUE)
