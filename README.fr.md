@@ -6,10 +6,10 @@ WorldPol rattache les publications sur X, Bluesky, Facebook et Instagram aux res
 
 ## Installation
 
-Si vous avez accès au dépôt, lancez les commandes suivantes dans un terminal. Le paquet nécessite R 4.1 ou une version ultérieure, curl et jsonlite.
+Le paquet nécessite R 4.1 ou une version ultérieure, curl et jsonlite. Exécutez les commandes suivantes dans un terminal.
 
 ```sh
-git clone git@github.com:antoinelemor/world-pol-R.git
+git clone https://github.com/antoinelemor/world-pol-R.git
 Rscript -e 'install.packages(c("curl", "jsonlite"), repos = "https://cloud.r-project.org")'
 R CMD INSTALL world-pol-R
 ```

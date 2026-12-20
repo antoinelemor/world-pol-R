@@ -6,10 +6,10 @@ WorldPol links posts on X, Bluesky, Facebook and Instagram to public officials a
 
 ## Installation
 
-With access to the repository, run the following commands in a terminal. The package requires R 4.1 or later, curl and jsonlite.
+The package requires R 4.1 or later, curl and jsonlite. Run these commands in a terminal.
 
 ```sh
-git clone git@github.com:antoinelemor/world-pol-R.git
+git clone https://github.com/antoinelemor/world-pol-R.git
 Rscript -e 'install.packages(c("curl", "jsonlite"), repos = "https://cloud.r-project.org")'
 R CMD INSTALL world-pol-R
 ```
