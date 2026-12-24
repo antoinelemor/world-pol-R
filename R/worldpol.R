@@ -33,7 +33,9 @@ wp_me <- function(key = NULL, timeout = 30) {
 #' @param cursor Opaque value of `next_cursor` from the preceding page.
 #'   Keep the original filters.
 #' @param person_id Positive numeric ID from `wp_people()$data$id`.
-#' @param platform One of `"x"`, `"facebook"`, `"bluesky"` or `"instagram"`.
+#' @param platform One of `"x"`, `"bluesky"`, `"facebook"`, `"instagram"`,
+#'   `"vk"`, `"telegram"`, `"official"` (articles that official sites publish
+#'   about a leader) or `"website"` (personal websites of elected officials).
 #' @param since,until Inclusive UTC dates, as Date objects or YYYY-MM-DD strings.
 #' @inheritParams wp_me
 #' @return A `worldpol_page` with a data frame in `data`, a string or `NULL` in
@@ -69,9 +71,11 @@ wp_posts <- function(country = NULL, institution = NULL, person_id = NULL,
                      platform = NULL, since = NULL, until = NULL, limit = NULL,
                      cursor = NULL, key = NULL, timeout = 30) {
   if (!is.null(person_id)) person_id <- positive_int(person_id, "person_id")
-  if (!is.null(platform) && (!scalar_text(platform) ||
-      !platform %in% c("x", "bluesky", "facebook", "instagram"))) {
-    stop("platform must be x, bluesky, facebook or instagram.", call. = FALSE)
+  platforms <- c("x", "bluesky", "facebook", "instagram", "vk", "telegram",
+                 "official", "website")
+  if (!is.null(platform) && (!scalar_text(platform) || !platform %in% platforms)) {
+    stop("platform must be one of: ", paste(platforms, collapse = ", "), ".",
+         call. = FALSE)
   }
   since <- iso_day(since)
   until <- iso_day(until)

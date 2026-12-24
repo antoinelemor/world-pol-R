@@ -1,7 +1,7 @@
 Package: worldpol
 Type: Package
 Title: Access the WorldPol Research Database
-Version: 1.0.0
+Version: 1.1.0
 Authors@R:
     person("Antoine", "Lemor", email = "contact@world-pol.com", role = c("aut", "cre"))
 Description: Query the WorldPol research API for political officeholders, international

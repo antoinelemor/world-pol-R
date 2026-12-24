@@ -58,7 +58,7 @@ fetch_worldpol <- function(url, key, timeout) {
   handle <- curl::new_handle(
     timeout_ms = as.integer(timeout * 1000),
     followlocation = FALSE, ssl_verifypeer = TRUE, ssl_verifyhost = 2L,
-    useragent = "world-pol-R/1.0.0"
+    useragent = "world-pol-R/1.1.0"
   )
   curl::handle_setheaders(handle, Authorization = paste("Bearer", key),
                           Accept = "application/json")

@@ -2,7 +2,7 @@
 
 [English](README.md) · [Guide de l’API](https://world-pol.com/api/v1?lang=fr) · [Demander une clé](https://world-pol.com/acces?lang=fr#api) · [Client Python](https://github.com/antoinelemor/world-pol-python/blob/main/README.fr.md)
 
-WorldPol recueille et conserve chaque jour les publications des responsables politiques et des organisations internationales sur X, Bluesky, Facebook et Instagram. Le client R permet de croiser les publications d’une même personne sur plusieurs réseaux. Il renvoie des tableaux qui précisent notamment son mandat et, le cas échéant, sa circonscription.
+WorldPol recueille et conserve chaque jour les publications des responsables politiques et des organisations internationales sur X, Bluesky, Facebook, Instagram, VK et Telegram, ainsi que des articles de sites officiels et de sites personnels. Le client R permet de croiser les publications d’une même personne sur plusieurs réseaux. Il renvoie des tableaux qui précisent notamment son mandat et, le cas échéant, sa circonscription.
 
 ## Installer le client
 
@@ -84,7 +84,7 @@ Le décompte inclut les réponses, les citations et les republications. Pour com
 | `updated_at` | Dernier relevé des interactions, le cas échéant |
 | `likes`, `replies`, `reposts`, `quotes`, `views` | Un zéro observé vaut `0`. Une mesure absente vaut `NA`. |
 
-Les fonctions `wp_institutions()`, `wp_people()` et `wp_posts()` acceptent `country`, `institution`, `limit` et `cursor`. Les filtres se cumulent. Pour les publications, vous pouvez aussi préciser `person_id`, `platform` (`x`, `bluesky`, `facebook`, `instagram`), `since` et `until` (objet `Date` ou date au format `AAAA-MM-JJ`). Le [schéma OpenAPI](https://world-pol.com/api/v1/openapi.json?lang=fr) décrit tous les champs.
+Les fonctions `wp_institutions()`, `wp_people()` et `wp_posts()` acceptent `country`, `institution`, `limit` et `cursor`. Les filtres se cumulent. Pour les publications, vous pouvez aussi préciser `person_id`, `platform` (`x`, `bluesky`, `facebook`, `instagram`, `vk`, `telegram`, `official`, `website`), `since` et `until` (objet `Date` ou date au format `AAAA-MM-JJ`). Avec `official`, les publications sont des articles que des sites officiels consacrent à un dirigeant ; avec `website`, des articles tirés du site personnel d’un élu. Le [schéma OpenAPI](https://world-pol.com/api/v1/openapi.json?lang=fr) décrit tous les champs.
 
 ## Consulter ses quotas
 

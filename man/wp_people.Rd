@@ -55,7 +55,9 @@ Keep the original filters.}
 
 \item{person_id}{Positive numeric ID from \code{wp_people()$data$id}.}
 
-\item{platform}{One of \code{"x"}, \code{"facebook"}, \code{"bluesky"} or \code{"instagram"}.}
+\item{platform}{One of \code{"x"}, \code{"bluesky"}, \code{"facebook"}, \code{"instagram"},
+\code{"vk"}, \code{"telegram"}, \code{"official"} (articles that official sites publish
+about a leader) or \code{"website"} (personal websites of elected officials).}
 
 \item{since, until}{Inclusive UTC dates, as Date objects or YYYY-MM-DD strings.}
 }

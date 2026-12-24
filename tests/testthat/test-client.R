@@ -38,6 +38,17 @@ test_that("post filters and cursors are escaped individually", {
   expect_output(print(page), "more available")
 })
 
+test_that("each source can be selected and no other", {
+  local_mocked_bindings(fetch_worldpol = function(url, key, timeout) {
+    reply(paste0('{"data":[{"url":"', url, '"}],"next_cursor":null}'))
+  })
+  for (source in c("x", "vk", "telegram", "official", "website")) {
+    page <- wp_posts(platform = source, key = "local-only")
+    expect_true(endsWith(page$data$url, paste0("posts?platform=", source)))
+  }
+  expect_error(wp_posts(platform = "other", key = "local-only"), "platform must be")
+})
+
 test_that("nested platform arrays and institution identifiers are kept", {
   local_mocked_bindings(fetch_worldpol = function(url, key, timeout) {
     if (endsWith(url, "institutions?country=CA")) {
